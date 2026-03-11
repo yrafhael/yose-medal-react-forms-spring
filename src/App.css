@@ -22,6 +22,40 @@
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
+.new-country-container {
+  margin: 20px 0;
+}
+
+.country-dialog {
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.country-dialog form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 280px;
+}
+
+.country-dialog input {
+  padding: 8px;
+  font-size: 1rem;
+}
+
+.dialog-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.error-text {
+  margin: 0;
+  font-size: 0.9rem;
+  color: red;
+}
+
 .countries-row {
   display: flex;
   gap: 20px;

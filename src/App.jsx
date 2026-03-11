@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react";
 import Country from "./components/Country";
+import NewCountry from "./components/NewCountry";
 import "./App.css";
 
 function App() {
@@ -41,6 +42,24 @@ function App() {
     );
   };
 
+  const addCountry = (countryName) => {
+    const trimmedName = countryName.trim();
+
+    if (!trimmedName) {
+      return;
+    }
+
+    const newCountry = {
+      id: Date.now(),
+      name: trimmedName,
+      gold: 0,
+      silver: 0,
+      bronze: 0,
+    };
+
+    setCountries((prevCountries) => [...prevCountries, newCountry]);
+  };
+
   const totalMedals = countries.reduce(
     (total, country) => total + country.gold + country.silver + country.bronze,
     0
@@ -55,6 +74,8 @@ function App() {
           <strong>Total Medals: {totalMedals}</strong>
         </p>
       </div>
+
+      <NewCountry onAddCountry={addCountry} />
 
       <div className="countries-row">
         {countries.map((country) => (
